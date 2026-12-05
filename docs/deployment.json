@@ -1,0 +1,10 @@
+{
+  "network": "BNB Chain mainnet",
+  "chainId": 56,
+  "contractAddress": "0x081c66274ed0a988f12199b73dd9e3163a67b6b5",
+  "deployTx": "0xfedef7fb605a73afdc00db7c43b0ed5810e8a555aa4bc13940f1f4e9cb0ae9bf",
+  "deployer": "0x0f9C24dF885e525586dC3290255847F16a467adA",
+  "agentIdRegistry": "0x60b9262456de011f7d15a54cdd8c48baaa8b022f",
+  "gasUsed": 1153340,
+  "blockNumber": 137490238
+}

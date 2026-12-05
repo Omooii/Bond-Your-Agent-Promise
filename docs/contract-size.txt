@@ -1,0 +1,82 @@
+No files changed, compilation skipped
+
+╭----------------------+------------------+-------------------+--------------------+---------------------╮
+| Contract             | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++========================================================================================================+
+| BondYourAgentPromise | 4,979            | 5,124             | 19,597             | 44,028              |
+|----------------------+------------------+-------------------+--------------------+---------------------|
+| MockAgentId          | 294              | 322               | 24,282             | 48,830              |
+|----------------------+------------------+-------------------+--------------------+---------------------|
+| ReentrantClaimer     | 779              | 913               | 23,797             | 48,239              |
+╰----------------------+------------------+-------------------+--------------------+---------------------╯
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/BondYourAgentPromise.sol:122:13
+    │
+122 │         if (deadline < block.timestamp + MIN_DURATION || deadline > block.timestamp + MAX_DURATION) {
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/BondYourAgentPromise.sol:122:58
+    │
+122 │         if (deadline < block.timestamp + MIN_DURATION || deadline > block.timestamp + MAX_DURATION) {
+    │                                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/BondYourAgentPromise.sol:131:23
+    │
+131 │                 bond: uint128(msg.value),
+    │                       ━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/BondYourAgentPromise.sol:149:13
+    │
+149 │         if (block.timestamp >= p.deadline) revert DeadlinePassed(id);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/BondYourAgentPromise.sol:191:13
+    │
+191 │         if (block.timestamp <= p.deadline) revert DeadlineNotReached(id);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `_guard` is updated
+    ╭▸ src/BondYourAgentPromise.sol:206:22
+    │
+206 │         (bool ok,) = msg.sender.call{value: amount}("");
+    │                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/BondYourAgentPromise.sol:209:9
+    │
+209 │         emit Withdrawn(msg.sender, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/BondYourAgentPromise.sol:246:13
+    │
+246 │         if (agentId.balanceOf(account) == 0) revert NotAgentIdHolder(account);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+

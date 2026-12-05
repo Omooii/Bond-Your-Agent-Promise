@@ -1,0 +1,19 @@
+Compiling 2 files with Solc 0.8.26
+Solc 0.8.26 finished in 660.58ms
+Compiler run successful!
+
+Ran 11 tests for test/BondYourAgentPromise.t.sol:BondYourAgentPromiseTest
+[PASS] testBondAndDeadlineBounds() (gas: 119171)
+[PASS] testCancelBeforeAcceptRefundsMaker() (gas: 329269)
+[PASS] testDistinctCounterIncrementsOncePerAddress() (gas: 579893)
+[PASS] testDoubleSettleBlocked() (gas: 442770)
+[PASS] testFulfilmentReturnsBondToMaker() (gas: 448490)
+[PASS] testHolderCreatesAndCounterpartyAccepts() (gas: 343737)
+[PASS] testNonHolderCannotAccept() (gas: 244942)
+[PASS] testNonHolderCannotCreate() (gas: 48071)
+[PASS] testOnlyCounterpartyJudges() (gas: 351363)
+[PASS] testReentrancyAttemptFails() (gas: 774518)
+[PASS] testTimeoutPaysCounterparty() (gas: 476496)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 24.53ms (4.85ms CPU time)
+
+Ran 1 test suite in 24.97ms (24.53ms CPU time): 11 tests passed, 0 failed, 0 skipped (11 total tests)
