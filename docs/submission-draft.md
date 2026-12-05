@@ -4,7 +4,7 @@ Fill after deployment. Do not submit without Tatang's approval of the final pack
 
 - **Project name:** Bond Your Agent Promise
 - **Website:** _pending — published `web/` URL_
-- **Contract address(es):** _pending deployment on BNB Chain mainnet_
+- **Contract address(es):** `0x081c66274ed0a988f12199b73dd9e3163a67b6b5` (BNB Chain mainnet)
 - **Agent ID usage description:**
   Bond Your Agent Promise gates every meaningful action on holding a Binance
   Agent ID: creating a promise and accepting one both require

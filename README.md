@@ -4,9 +4,9 @@
 
 Built for the **Binance Wallet × BNB Chain Agent ID Hackathon** (submissions close 9 Dec 2026, 08:00 UTC).
 
-- Live demo: _pending deployment — static page in [`web/`](web/), contract address placeholder in `web/config.js` until deployed_
+- Live app: static page in [`web/`](web/), wired to the deployed BNB Chain mainnet contract
 - Demo video: _pending (recorded after deployment, showing a real create → accept → settle loop)_
-- Contract: _not deployed yet — no traction is claimed anywhere in this repo_
+- Contract: `0x081c66274ed0a988f12199b73dd9e3163a67b6b5` on BNB Chain mainnet; Sourcify exact-match verified; no traction is claimed
 
 ## Why Agent ID makes this work
 
@@ -67,7 +67,7 @@ forge test -vv
 
 # frontend (any static server)
 cd web && python3 -m http.server 8000
-# open http://localhost:8000 — shows "not deployed" mode until config.js is set
+# open http://localhost:8000 — reads the deployed BNB Chain contract
 ```
 
 ## Deploy & verify (BNB Chain mainnet)
