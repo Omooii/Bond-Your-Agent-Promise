@@ -1,9 +1,9 @@
 # Binance Agent ID Hackathon — submission draft
 
-Fill after deployment. Do not submit without Tatang's approval of the final package.
+Live app published 5 Dec 2026. Do not submit without Tatang's approval of the final package.
 
 - **Project name:** Bond Your Agent Promise
-- **Website:** _pending — published `web/` URL_
+- **Website:** https://omooii.github.io/Bond-Your-Agent-Promise/
 - **Contract address(es):** `0x081c66274ed0a988f12199b73dd9e3163a67b6b5` (BNB Chain mainnet)
 - **Agent ID usage description:**
   Bond Your Agent Promise gates every meaningful action on holding a Binance

@@ -4,7 +4,7 @@
 
 Built for the **Binance Wallet × BNB Chain Agent ID Hackathon** (submissions close 9 Dec 2026, 08:00 UTC).
 
-- Live app: static page in [`web/`](web/), wired to the deployed BNB Chain mainnet contract
+- Live app: https://omooii.github.io/Bond-Your-Agent-Promise/ (static page in [`web/`](web/), wired to the deployed BNB Chain mainnet contract)
 - Demo video: _pending (recorded after deployment, showing a real create → accept → settle loop)_
 - Contract: `0x081c66274ed0a988f12199b73dd9e3163a67b6b5` on BNB Chain mainnet; Sourcify exact-match verified; no traction is claimed
 
