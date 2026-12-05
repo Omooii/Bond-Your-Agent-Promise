@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond Your Agent Promise — put a BNB bond behind your .ai name</title>
+<meta name="description" content="Agent ID holders lock a small BNB bond behind a promise. Kept: bond returns. Broken: counterparty is paid. History stays with your non-transferable .ai identity.">
+<style>
+  :root{
+    --bg:#0d0f12; --panel:#15181d; --panel2:#1b1f26; --line:#262c36;
+    --text:#f2f4f7; --muted:#9aa4b2; --gold:#f0b90b; --gold-dark:#c99a06;
+    --green:#2ebd85; --red:#f6465d; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+  header{padding:28px 0 8px}
+  .kicker{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+  h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.08;margin:.35rem 0 .6rem}
+  h1 .gold{color:var(--gold)}
+  .lede{color:var(--muted);max-width:62ch;margin:0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;margin:16px 0}
+  .card h2{margin:0 0 10px;font-size:1.12rem}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .grow{flex:1 1 220px}
+  label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+  input,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;color:var(--text);padding:11px 12px;font:inherit}
+  input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  button{background:var(--gold);color:#141414;border:0;border-radius:10px;
+    padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+  button:hover{background:var(--gold-dark)}
+  button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+  button.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .muted{color:var(--muted)} .small{font-size:.88rem}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);
+    font-size:.82rem;color:var(--muted)}
+  .pill.ok{color:var(--green);border-color:var(--green)}
+  .pill.bad{color:var(--red);border-color:var(--red)}
+  .meter{height:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .meter>div{height:100%;width:0;background:var(--gold);transition:width .4s}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .step b{color:var(--gold)}
+  .banner{border:1px solid var(--gold);background:#241d05;color:#ffe9a8;
+    border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+  #log{white-space:pre-wrap}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  footer{color:var(--muted);font-size:.88rem;margin-top:28px}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Binance Wallet × BNB Chain · Agent ID Hackathon</p>
+    <h1>Bond Your <span class="gold">Agent Promise</span></h1>
+    <p class="lede">Your Agent ID is one-of-one and can never be sold or moved.
+      So put a small BNB bond behind your word: promise kept, the bond comes
+      back; promise broken, your counterparty is paid — and the record stays
+      with your <strong>.ai</strong> name forever.</p>
+  </header>
+
+  <div id="deployBanner" class="banner" role="status">
+    <strong>Live on BNB Chain mainnet.</strong> Use only a tiny bond with a trusted counterparty: the counterparty judges fulfilment.
+    No traction is claimed: the counter below reads the live contract once deployed.
+  </div>
+
+  <section class="card" aria-labelledby="how">
+    <h2 id="how">The closed loop</h2>
+    <div class="steps">
+      <div class="step"><b>1 · Bond</b><br>An Agent ID holder locks a small BNB bond (max 1 BNB) behind a written promise to another Agent ID holder.</div>
+      <div class="step"><b>2 · Accept</b><br>The counterparty accepts on-chain. From here the bond can only settle one way or the other.</div>
+      <div class="step"><b>3 · Settle</b><br>Kept → bond returns to the maker. Deadline missed → counterparty claims it. Either way, kept/broken history is written to the maker's identity.</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="elig">
+    <h2 id="elig">Agent ID holders on board</h2>
+    <p class="muted small">Distinct Agent ID addresses that have created or accepted a promise,
+      counted by the contract itself (<span class="mono">distinctAgentCount</span>).</p>
+    <div class="meter" role="progressbar" aria-label="Distinct Agent ID holders" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="meter">
+      <div id="meterFill"></div>
+    </div>
+    <p><strong id="distinctCount">—</strong> <span class="muted">/ 30 Agent ID holders</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="wallet">
+    <h2 id="wallet">Your wallet</h2>
+    <div class="row">
+      <button id="connectBtn" type="button">Connect injected wallet</button>
+      <span id="account" class="pill">not connected</span>
+      <span id="holderPill" class="pill">Agent ID: unknown</span>
+    </div>
+    <p class="muted small">Injected wallet only — no QR login, no pairing codes, no credentials
+      collected. You confirm every transaction yourself. BNB Chain mainnet (chain 56).</p>
+    <div class="row">
+      <span class="grow">Withdrawable credit: <strong id="credit">—</strong></span>
+      <button id="withdrawBtn" type="button" class="secondary" disabled>Withdraw</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="create">
+    <h2 id="create">Make a bonded promise</h2>
+    <form id="createForm">
+      <label for="counterparty">Counterparty address (must hold an Agent ID)</label>
+      <input id="counterparty" name="counterparty" inputmode="text" autocomplete="off"
+             placeholder="0x…" required pattern="0x[0-9a-fA-F]{40}">
+      <label for="title">Promise title (public, stored in the creation event)</label>
+      <input id="title" name="title" maxlength="120" required
+             placeholder="Deliver the audit notes by Friday">
+      <label for="terms">Full promise text (only its keccak256 hash goes on-chain)</label>
+      <textarea id="terms" name="terms" rows="3" required
+        placeholder="I will … If I miss the deadline, my bond pays my counterparty."></textarea>
+      <div class="row">
+        <div class="grow">
+          <label for="bond">Bond (BNB, max 1)</label>
+          <input id="bond" name="bond" type="number" step="0.001" min="0.001" max="1" value="0.01" required>
+        </div>
+        <div class="grow">
+          <label for="deadline">Deadline</label>
+          <input id="deadline" name="deadline" type="datetime-local" required>
+        </div>
+      </div>
+      <p style="margin-top:16px"><button id="createBtn" type="submit" disabled>Lock bond &amp; create promise</button></p>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="manage">
+    <h2 id="manage">Accept or settle a promise</h2>
+    <div class="row">
+      <div class="grow">
+        <label for="promiseId">Promise ID</label>
+        <input id="promiseId" type="number" min="0" step="1" placeholder="0">
+      </div>
+      <button id="loadBtn" type="button" class="secondary" style="margin-top:26px">Load</button>
+    </div>
+    <div id="promiseView" class="small" aria-live="polite"></div>
+    <div class="row" style="margin-top:12px">
+      <button id="acceptBtn" type="button" disabled>Accept</button>
+      <button id="keptBtn" type="button" class="secondary" disabled>Confirm kept</button>
+      <button id="brokenBtn" type="button" class="danger" disabled>Claim broken bond</button>
+      <button id="cancelBtn" type="button" class="secondary" disabled>Cancel (before accept)</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="rep">
+    <h2 id="rep">Reputation lookup</h2>
+    <div class="row">
+      <div class="grow">
+        <label for="repAddr">Address</label>
+        <input id="repAddr" placeholder="0x…" pattern="0x[0-9a-fA-F]{40}">
+      </div>
+      <button id="repBtn" type="button" class="secondary" style="margin-top:26px">Look up</button>
+    </div>
+    <p id="repView" class="small" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="logh">
+    <h2 id="logh">Activity</h2>
+    <p id="log" class="small muted" aria-live="polite">Nothing yet.</p>
+  </section>
+
+  <footer>
+    <p>Contract: <span class="mono" id="contractAddr">0x081c66274ed0a988f12199b73dd9e3163a67b6b5</span><br>
+    Agent ID registry: <span class="mono">0x60b9262456de011f7d15a54cdd8c48baaa8b022f</span> ·
+    No owner withdrawal, no token approvals, no upgrade path. Bonds are capped at 1 BNB;
+    payouts are pull payments you withdraw yourself. This is a hackathon build — bond only
+    what you can afford to lose.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
