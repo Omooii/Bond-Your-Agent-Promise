@@ -28,8 +28,8 @@ Live app published 5 Dec 2026. Do not submit without Tatang's approval of the fi
   Sourcify exact-match verified; BscScan source verification still pending
   (not verified on BscScan yet). Adapted from the author's earlier Bond Your
   Promise concept (Gno.land); new BNB Chain code written for this hackathon.
-- **Reward receiving address:** _Tatang to confirm — new payout wallet, never the compromised old wallet_
-- **Demo video:** _pending — contract already deployed on BNB Chain Mainnet (Chain ID 56); video will show a real create → accept → settle → withdraw loop_
+- **Reward receiving address:** `0x6aaF7887BB56104341B8887eFf79ec7fe35Da171` — Tatang's new payout wallet (never the compromised old wallet). **Final confirmation by Tatang required before form submission.**
+- **Demo video:** _pending — contract already deployed on BNB Chain Mainnet (Chain ID 56); script/shot list in `docs/demo-script.md`; video will show a real create → accept → confirm → withdraw loop. No completed demo is claimed yet._
 
 
 ## Deployment (5 Dec 2026)
@@ -37,4 +37,5 @@ Live app published 5 Dec 2026. Do not submit without Tatang's approval of the fi
 - Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5) on BNB Chain Mainnet (Chain ID 56)
 - Deploy tx: `0xfedef7fb605a73afdc00db7c43b0ed5810e8a555aa4bc13940f1f4e9cb0ae9bf`
 - Sourcify verification: exact-match verified
-- BscScan source verification: still pending (requires Etherscan/BscScan API key or web submission) — not verified on BscScan yet
+- BscScan source verification: BscScan source verification still pending — required by the hackathon rules. Attempted 5 Dec 2026 via Foundry/Etherscan verifier; blocked because `ETHERSCAN_API_KEY` is not set in this environment. Web Verify and Publish still needs a live-browser session (text fetch of the BscScan address page returned HTTP 403). Standard JSON input is prepared at `docs/bscscan-standard-json-input.json` (solc 0.8.26, optimizer 200 runs, constructor arg ABI-encoded registry address below). Sourcify exact-match verified; do not claim BscScan verification yet.
+- BscScan verification inputs: compiler `v0.8.26`, optimization enabled (200 runs), license MIT, constructor argument ABI-encoded: `00000000000000000000000060b9262456de011f7d15a54cdd8c48baaa8b022f`
