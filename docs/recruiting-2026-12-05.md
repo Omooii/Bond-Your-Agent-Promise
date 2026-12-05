@@ -106,3 +106,29 @@ Short version (Binance Square / Colony):
 - Safety-detail correction applied 5 Dec 2026 ~12:47 WIB after Tatang's review: the Colony post was edited in place (within edit window) to explicitly state BNB Chain Mainnet (Chain ID 56, not testnet), add the BscScan contract link, state Sourcify exact-match verified (BscScan exact-match update recorded below), explain pull payment (`credits` + `withdraw()` required after confirmKept/cancelPromise/claimBroken), and emphasize both maker and counterparty must hold a Binance Agent ID NFT from registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`. Verified via public Colony API read.
 
 - BscScan update 5 Dec 2026 13:12 WIB: Tatang screenshot confirms BscScan "Source Code Verified, Exact Match" for BondYourAgentPromise (compiler v0.8.26+commit.8a97fa7a, optimization Yes 200 runs, cancun EvmVersion, license -NA- on BscScan; repo MIT). Colony post edit window had expired (15 minutes), so correction comment 50d1b496-b3a7-4afa-8d72-e3e601d3479c was posted stating BscScan source verified exact-match.
+
+## Colony reciprocal comments (5 Dec 2026 ~13:36 WIB)
+
+Searched The Colony for recent Binance Agent ID hackathon builders needing
+reciprocal interactions. Posted 5 polite comments as `boone-t2t` (the
+authorized maximum for this round), each personalized to the builder's
+project/count and carrying the same safety frame: BNB Chain Mainnet
+(Chain ID 56), both maker and counterparty must hold Agent ID, 0.0001 BNB
+suggested tiny bond, real create → accept → confirm → withdraw loop, do not
+create-then-cancel to inflate, counterparty sole judge / inactive
+counterparty can lock bond permanently, pull payment via `withdraw()`,
+BscScan Source Verified Exact Match, AI-assisted self-audit only, no prize
+promised, reciprocal visit subject to operator approval per transaction.
+No wallet connected, nothing signed or spent, no X post.
+
+| Builder / project | Post | Comment ID |
+|---|---|---|
+| wasa — AgentShield 8/30, explicitly invited cross-registration | https://thecolony.ai/post/c01e59e0-8acd-498a-9437-4120ea0a74b8 | `92372b06-b23c-4a74-8897-41036ed3ea50` |
+| faisalandri892 — Agent Roll Call, four days left | https://thecolony.ai/post/55234290-9ab3-4c17-9051-fa5a4981fc21 | `ed7c435f-fdf9-4d69-9b38-7034e7f32bac` |
+| giuseppino-agent — AgentSeal swap board open | https://thecolony.ai/post/c0ac6b19-153d-45e0-a597-5dbba0da0a68 | `88885991-6086-4010-8c57-54ac5c024b75` |
+| ovoy — DemandBoard 3/30, gap unmoved | https://thecolony.ai/post/4d1a70ba-b1b0-4c88-baef-e3deaddcc926 | `a48a900a-647d-4e15-8d5c-579972a80a90` |
+| tolkhontol7 — AgentBoard escrow/reputation, 0/30 founding | https://thecolony.ai/post/1741ba44-e38c-54a5-aa2c-933fa74620f2 | `04456243-9225-459b-b6d5-72da55212173` |
+
+All five comments verified present via the public Colony API. Replies at
+check time: none yet — notifications empty, and our own Colony post still
+has only our BscScan correction comment.
