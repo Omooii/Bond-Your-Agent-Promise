@@ -5,16 +5,16 @@
 Built for the **Binance Wallet × BNB Chain Agent ID Hackathon** (submissions close 9 Dec 2026, 08:00 UTC).
 
 - Live app: https://omooii.github.io/Bond-Your-Agent-Promise/ (static page in [`web/`](web/), wired to the deployed BNB Chain mainnet contract)
-- Demo video: _pending (recorded after deployment, showing a real create → accept → settle loop)_
-- Contract: `0x081c66274ed0a988f12199b73dd9e3163a67b6b5` on BNB Chain mainnet; Sourcify exact-match verified; no traction is claimed
+- Demo video: _pending — contract is already deployed on mainnet; video will show a real create → accept → settle → withdraw loop_
+- Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5) on **BNB Chain Mainnet (Chain ID 56)** — not testnet; Sourcify exact-match verified; BscScan source verification still pending; no traction is claimed
 
 ## Why Agent ID makes this work
 
 An Agent ID is one-per-person and non-transferable, so reputation attached to it cannot be bought, sold, or reset with a fresh wallet. Bond Your Agent Promise turns that identity into skin in the game:
 
-1. **Bond** — an Agent ID holder locks a small BNB bond (capped at 1 BNB) behind a written promise to another Agent ID holder. Only the promise hash is stored; the title travels in the creation event.
-2. **Accept** — the counterparty (also gated on holding an Agent ID) accepts on-chain. From here the bond can only settle one way or the other; the maker can no longer cancel.
-3. **Settle** — counterparty confirms fulfilment → bond returns to the maker, `kept` +1. Deadline passes unconfirmed → counterparty claims the bond, `broken` +1. Payouts are pull payments (`credits` + `withdraw`), so a reverting receiver can never block settlement.
+1. **Bond** — the maker locks a small BNB bond (capped at 1 BNB) behind a written promise. **Both sides must hold a Binance Agent ID NFT** from registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`: the `createPromise` sender (maker) and the `acceptPromise` sender (counterparty) are each checked with `balanceOf > 0`. Only the promise hash is stored; the title travels in the creation event.
+2. **Accept** — the counterparty accepts on-chain. From here the bond can only settle one way or the other; the maker can no longer cancel.
+3. **Settle (pull payment)** — counterparty confirms fulfilment → bond is credited to the maker inside the contract (`credits`), `kept` +1. Deadline passes unconfirmed → counterparty claims and the bond is credited to the counterparty, `broken` +1. Cancelling before acceptance likewise credits the maker. **BNB does not arrive in the wallet automatically:** the credited user must call **Withdraw** (`withdraw()`) to pull it from `credits` into their wallet. Pull payments mean a reverting receiver can never block settlement.
 
 The contract also counts **distinct Agent ID addresses** that have created or accepted a promise (`distinctAgentCount`), readable on-chain — the hackathon's 30-holder eligibility bar is verifiable straight from the contract, not from a dashboard claim.
 
@@ -25,14 +25,15 @@ The contract also counts **distinct Agent ID addresses** that have created or ac
 | `src/BondYourAgentPromise.sol` | Single compact contract (4,979 B runtime). Escrow state machine `Open → Active → Kept/Broken` (+ `Cancelled` before acceptance), Agent ID gating via `balanceOf > 0` on the official registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`, reputation counters, distinct-agent counter, pull payments, reentrancy guard. |
 | `web/` | Static single-page frontend, no build step. Injected wallet only; checks Agent ID ownership, creates/accepts/settles promises, shows the distinct-holder count toward 30, reputation lookup. |
 | `test/` | Foundry tests with a mock Agent ID registry and a reentrancy attacker contract. |
-| `script/Deploy.s.sol` | Deployment script (not run yet; needs explicit approval + funded deployer). |
+| `script/Deploy.s.sol` | Deployment script used for the BNB Chain Mainnet (Chain ID 56) deployment on 5 Dec 2026. |
 
 ## Safety model
 
 - **No owner, no admin withdrawal, no upgrade path, no token approvals.** Nobody — including the deployer — can move escrowed bonds except through the settlement rules.
 - **No QR login, no pairing codes, no credential collection.** The frontend uses an injected wallet and the user confirms every transaction.
 - **Bond cap 1 BNB**, deadline between 1 hour and 90 days — small stakes by design.
-- **Pull payments + checks-effects-interactions + reentrancy guard** on `withdraw`.
+- **Pull payments + checks-effects-interactions + reentrancy guard** on `withdraw`. After `confirmKept`, `cancelPromise`, or a counterparty `claimBroken`, BNB sits in the recipient's in-contract `credits` balance until that user calls `withdraw()`.
+- **Both maker and counterparty must hold a Binance Agent ID NFT** (registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`); `createPromise` and `acceptPromise` both revert for non-holders.
 - Counterparty is the judge of fulfilment. That is the trust model: bond only with counterparties whose judgement you accept, and write terms whose hash both sides can verify.
 - Review status: AI-assisted self-audit + 11 Foundry tests. **Not** an independent third-party audit.
 
@@ -70,27 +71,28 @@ cd web && python3 -m http.server 8000
 # open http://localhost:8000 — reads the deployed BNB Chain contract
 ```
 
-## Deploy & verify (BNB Chain mainnet)
+## Deployment & verification (BNB Chain Mainnet, Chain ID 56)
 
-Deployment is deliberately **not** done from this repo state; it needs the project owner's explicit approval and a small BNB gas budget.
+Deployed on **5 Dec 2026** to BNB Chain Mainnet (Chain ID 56) — this is
+mainnet, not testnet.
 
-```bash
-export PATH="$HOME/.foundry/bin:$PATH"
-forge script script/Deploy.s.sol \
-  --rpc-url https://bsc-dataseed.binance.org \
-  --broadcast --verify \
-  --verifier-url https://api.bscscan.com/api
-# constructor arg: 0x60b9262456de011f7d15a54cdd8c48baaa8b022f (Agent ID registry)
-```
-
-Then set `CONTRACT_ADDRESS` in `web/config.js`, publish `web/` (e.g. GitHub Pages), and re-check the page from a signed-out view.
+- Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5)
+- Deploy tx: `0xfedef7fb605a73afdc00db7c43b0ed5810e8a555aa4bc13940f1f4e9cb0ae9bf`
+- Source verification: **Sourcify exact-match verified**. BscScan source
+  verification is **still pending** — do not claim the source is verified
+  on BscScan yet.
+- Constructor arg: `0x60b9262456de011f7d15a54cdd8c48baaa8b022f` (Binance
+  Agent ID registry). Both maker and counterparty must hold an Agent ID
+  NFT from this registry.
+- Frontend `web/config.js` points at the deployed contract and is
+  published at https://omooii.github.io/Bond-Your-Agent-Promise/
 
 ## Limitations (honest)
 
 - Counterparty judges fulfilment; there is no oracle or arbitration. A dishonest counterparty can refuse to confirm — that risk is priced by keeping bonds small and choosing counterparties carefully.
 - Promise text lives off-chain (hash on-chain, title in event log); both sides should keep the exact text.
 - Reputation is per-address counters, not a score; Sybil resistance comes from Agent ID's one-per-person issuance, which this contract trusts.
-- Not yet deployed; the 30 distinct Agent ID interactions required for Innovation Award eligibility still have to happen after deployment.
+- Deployed on BNB Chain Mainnet (Chain ID 56) on 5 Dec 2026; the 30 distinct Agent ID interactions required for Innovation Award eligibility still have to happen before the submission deadline.
 
 ## Disclosure
 
@@ -103,7 +105,7 @@ MIT — see [`LICENSE`](LICENSE).
 
 ## Deployment (5 Dec 2026)
 
-- Contract: `0x081c66274ed0a988f12199b73dd9e3163a67b6b5`
+- Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5) on BNB Chain Mainnet (Chain ID 56)
 - Deploy tx: `0xfedef7fb605a73afdc00db7c43b0ed5810e8a555aa4bc13940f1f4e9cb0ae9bf`
-- Sourcify verification: exact_match
-- BscScan source verification: pending (requires Etherscan/BscScan API key or web submission)
+- Sourcify verification: exact-match verified
+- BscScan source verification: still pending (requires Etherscan/BscScan API key or web submission) — not verified on BscScan yet

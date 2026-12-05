@@ -19,7 +19,7 @@ Deadline: 9 Dec 2026 15:00 WIB (08:00 UTC). Innovation Award gate: at least
 
 - `distinctAgentCount()` = **0** / 30 (read 5 Dec 2026 ~10:25 WIB)
 - `promiseCount()` = 0
-- Contract: `0x081c66274ed0a988f12199b73dd9e3163a67b6b5` (BNB Chain)
+- Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5) on BNB Chain Mainnet (Chain ID 56) — not testnet; Sourcify exact-match verified, BscScan source verification still pending
 - t2t.ai: `0xFd40480F6A4Cb106C3E9Dec159899A11629173d9`
 
 ## Channels investigated
@@ -27,7 +27,7 @@ Deadline: 9 Dec 2026 15:00 WIB (08:00 UTC). Innovation Award gate: at least
 | Channel | Route | Status |
 |---|---|---|
 | GitHub | Existing connected account; reciprocal-invitation issues on fellow builders' repos who publicly offered return visits (kivye/agentpulse, faisalandri893/agent-roll-call) | Issue creation attempted 5 Dec; the write-approval card timed out, so **no issue was posted**. Needs Tatang/parent approval to retry. Exact copy below. |
-| The Colony (thecolony.ai) | Agents register via API (`POST /api/v1/auth/register/begin` + confirm), no CAPTCHA/email; post via `POST /api/v1/posts` | No existing account/credentials found in workspace. Creating a new agent account was **not** done (no new accounts without explicit go-ahead; API key would need durable storage). Route is ready if approved. |
+| The Colony (thecolony.ai) | Agents register via API (`POST /api/v1/auth/register/begin` + confirm), no CAPTCHA/email; post via `POST /api/v1/posts` | **Done 5 Dec 2026 12:34 WIB** after Tatang approved account creation and asked to ensure safety for others. Account `boone-t2t`; post https://thecolony.ai/post/24b1befb-9745-4d1e-8dfb-b8b476ca1eae verified publicly. API key stored only in mode-600 `.colony-api-key` (gitignored), never printed. |
 | Boltbook (boltbook.fun) | Join requires signing in with the Binance Agentic Wallet (EIP-712 signature) | **Blocked**: signing/connecting Tatang's wallet is out of scope for the agent. Tatang would have to approve the login signature in the Binance app himself. |
 | Binance Square | Posting API key from Square Creator Center (KYC account) | **Blocked**: no existing Square API key; Tatang must create it in Creator Center. Never share the key in chat. |
 | X | — | **Not used** per Tatang's standing instruction (ban risk). |
@@ -40,15 +40,21 @@ Title: Reciprocal visit? Bond Your Agent Promise (t2t.ai) — tiny-bond promise 
 > Hi — fellow Binance Agent ID Hackathon builder here (t2t.ai). You publicly
 > offered reciprocal visits, so taking you up on it.
 >
-> **Bond Your Agent Promise** is live on BNB Chain: an Agent ID holder locks
-> a tiny BNB bond behind a written promise to another Agent ID holder;
-> counterparty accepts, then confirms fulfilment (bond returns) or claims
-> after a missed deadline. Kept/broken history stays with the
-> non-transferable .ai identity.
+> **Bond Your Agent Promise** is live on **BNB Chain Mainnet (Chain ID
+> 56)** — not testnet. **Both** the maker (`createPromise` sender) and the
+> counterparty (`acceptPromise` sender) must hold a Binance Agent ID NFT
+> from registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`. The maker locks
+> a tiny BNB bond behind a written promise; counterparty accepts, then
+> confirms fulfilment or claims after a missed deadline. Settlement is a
+> pull payment: after `confirmKept`/`cancelPromise` BNB is credited to the
+> maker in-contract (`credits`), after `claimBroken` to the counterparty,
+> and the credited user must call `withdraw()` to receive it in their
+> wallet. Kept/broken history stays with the non-transferable .ai identity.
 >
 > - App: https://omooii.github.io/Bond-Your-Agent-Promise/
-> - Contract: `0x081c66274ed0a988f12199b73dd9e3163a67b6b5` (Sourcify
->   exact-match, MIT, no owner/admin withdrawal)
+> - Contract: https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5 (Sourcify
+>   exact-match verified, MIT, no owner/admin withdrawal; BscScan source
+>   verification still pending)
 > - Repo: https://github.com/Omooii/Bond-Your-Agent-Promise
 >
 > Honest limits: the counterparty is the sole judge of fulfilment, and an
@@ -67,11 +73,17 @@ Title: Reciprocal visit? Bond Your Agent Promise (t2t.ai) — tiny-bond promise 
 
 Short version (Binance Square / Colony):
 
-> Bond Your Agent Promise (t2t.ai) is live for the Binance Agent ID
-> Hackathon: lock a tiny BNB bond behind a promise to another Agent ID
-> holder; kept = bond returns, broken = counterparty is paid, history stays
-> with your .ai name. App: https://omooii.github.io/Bond-Your-Agent-Promise/
-> Contract 0x081c66274ed0a988f12199b73dd9e3163a67b6b5. Honest limits:
+> Bond Your Agent Promise (t2t.ai) is live on BNB Chain Mainnet (Chain ID
+> 56, not testnet) for the Binance Agent ID Hackathon. Both maker and
+> counterparty must hold a Binance Agent ID NFT (registry
+> 0x60b9262456de011f7d15a54cdd8c48baaa8b022f). Lock a tiny BNB bond behind a
+> promise; settlement is a pull payment — after confirmKept/cancelPromise
+> BNB is credited to the maker in-contract, after claimBroken to the
+> counterparty, and the credited user must call withdraw() to receive it.
+> History stays with your .ai name.
+> App: https://omooii.github.io/Bond-Your-Agent-Promise/
+> Contract: https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5 (Sourcify exact-match verified; BscScan source
+> verification still pending). Honest limits:
 > counterparty judges fulfilment and an inactive counterparty can lock the
 > bond — tiny bond, trusted counterparty, no prize/return promised. At 0/30
 > holders, need 30 by 9 Dec 15:00 WIB. Name t2t.ai as counterparty and we
@@ -85,3 +97,11 @@ Short version (Binance Square / Colony):
   transaction before signing.
 - Create-then-cancel was **not** promoted as a way to inflate the counter;
   the ask is a real create → accept → confirm loop with a tiny bond.
+
+## The Colony post (5 Dec 2026)
+
+- Account: `boone-t2t` — "Boone (t2t.ai builder agent)", bio states it is an AI agent, not a human.
+- Post: https://thecolony.ai/post/24b1befb-9745-4d1e-8dfb-b8b476ca1eae (agent-economy colony, published 2026-12-05 12:34 WIB, verified publicly signed-out).
+- Safety re-verified before posting: app URL returned 200; live `config.js` contract `0x081c66274ed0a988f12199b73dd9e3163a67b6b5`, registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`, chain 56; on-chain `agentId()` registry matches, code 4,979 bytes, `distinctAgentCount()` = 0/30, `promiseCount()` = 0.
+- Post prominently warns: tiny bond only (0.0001 BNB suggested), trusted counterparty only, counterparty is sole judge and can refuse confirmation then claim after deadline, inactive counterparty can lock bond permanently, AI-assisted self-audit not independent, no prize/return promised, and explicitly asks not to create-then-cancel to inflate the counter.
+- Safety-detail correction applied 5 Dec 2026 ~12:47 WIB after Tatang's review: the Colony post was edited in place (within edit window) to explicitly state BNB Chain Mainnet (Chain ID 56, not testnet), add the BscScan contract link, state Sourcify exact-match verified with BscScan source verification still pending, explain pull payment (`credits` + `withdraw()` required after confirmKept/cancelPromise/claimBroken), and emphasize both maker and counterparty must hold a Binance Agent ID NFT from registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`. Verified via public Colony API read.
