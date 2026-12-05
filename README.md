@@ -6,7 +6,7 @@ Built for the **Binance Wallet × BNB Chain Agent ID Hackathon** (submissions cl
 
 - Live app: https://omooii.github.io/Bond-Your-Agent-Promise/ (static page in [`web/`](web/), wired to the deployed BNB Chain mainnet contract)
 - Demo video: _pending — contract is already deployed on mainnet; video will show a real create → accept → settle → withdraw loop_
-- Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5) on **BNB Chain Mainnet (Chain ID 56)** — not testnet; Sourcify exact-match verified; BscScan source verification still pending; no traction is claimed
+- Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5) on **BNB Chain Mainnet (Chain ID 56)** — not testnet; Sourcify exact-match verified; BscScan source verified (Exact Match, compiler v0.8.26+commit.8a97fa7a, optimization Yes 200 runs, cancun EvmVersion; BscScan license field shows -NA-, repo license is MIT); no traction is claimed
 
 ## Why Agent ID makes this work
 
@@ -78,9 +78,7 @@ mainnet, not testnet.
 
 - Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5)
 - Deploy tx: `0xfedef7fb605a73afdc00db7c43b0ed5810e8a555aa4bc13940f1f4e9cb0ae9bf`
-- Source verification: **Sourcify exact-match verified**. BscScan source
-  verification is **still pending** — do not claim the source is verified
-  on BscScan yet.
+- Source verification: **Sourcify exact-match verified** and **BscScan source verified (Exact Match, compiler v0.8.26+commit.8a97fa7a, optimization Yes 200 runs, cancun EvmVersion; BscScan license field shows -NA-, repo license is MIT)**.
 - Constructor arg: `0x60b9262456de011f7d15a54cdd8c48baaa8b022f` (Binance
   Agent ID registry). Both maker and counterparty must hold an Agent ID
   NFT from this registry.
@@ -108,5 +106,5 @@ MIT — see [`LICENSE`](LICENSE).
 - Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5) on BNB Chain Mainnet (Chain ID 56)
 - Deploy tx: `0xfedef7fb605a73afdc00db7c43b0ed5810e8a555aa4bc13940f1f4e9cb0ae9bf`
 - Sourcify verification: exact-match verified
-- BscScan source verification: BscScan source verification still pending — required by the hackathon rules. Attempted 5 Dec 2026 via Foundry/Etherscan verifier; blocked because `ETHERSCAN_API_KEY` is not set in this environment. Web Verify and Publish still needs a live-browser session (text fetch of the BscScan address page returned HTTP 403). Standard JSON input is prepared at `docs/bscscan-standard-json-input.json` (solc 0.8.26, optimizer 200 runs, constructor arg ABI-encoded registry address below). Sourcify exact-match verified; do not claim BscScan verification yet.
-- BscScan verification inputs: compiler `v0.8.26`, optimization enabled (200 runs), license MIT, constructor argument ABI-encoded: `00000000000000000000000060b9262456de011f7d15a54cdd8c48baaa8b022f`
+- BscScan source verification: **verified Exact Match** (confirmed from BscScan contract page 5 Dec 2026; compiler v0.8.26+commit.8a97fa7a, optimization Yes 200 runs, cancun EvmVersion; BscScan license field shows -NA-, repo license is MIT).
+- BscScan verification inputs used: compiler `v0.8.26+commit.8a97fa7a`, optimization enabled (200 runs), cancun EvmVersion, repo license MIT (BscScan license field shows -NA-), constructor argument ABI-encoded: `00000000000000000000000060b9262456de011f7d15a54cdd8c48baaa8b022f`

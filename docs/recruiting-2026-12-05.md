@@ -19,7 +19,7 @@ Deadline: 9 Dec 2026 15:00 WIB (08:00 UTC). Innovation Award gate: at least
 
 - `distinctAgentCount()` = **0** / 30 (read 5 Dec 2026 ~10:25 WIB)
 - `promiseCount()` = 0
-- Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5) on BNB Chain Mainnet (Chain ID 56) — not testnet; Sourcify exact-match verified, BscScan source verification still pending
+- Contract: [`0x081c66274ed0a988f12199b73dd9e3163a67b6b5`](https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5) on BNB Chain Mainnet (Chain ID 56) — not testnet; Sourcify exact-match verified; BscScan source verified (Exact Match, compiler v0.8.26+commit.8a97fa7a, optimization Yes 200 runs, cancun EvmVersion; BscScan license field shows -NA-, repo license is MIT)
 - t2t.ai: `0xFd40480F6A4Cb106C3E9Dec159899A11629173d9`
 
 ## Channels investigated
@@ -52,9 +52,9 @@ Title: Reciprocal visit? Bond Your Agent Promise (t2t.ai) — tiny-bond promise 
 > wallet. Kept/broken history stays with the non-transferable .ai identity.
 >
 > - App: https://omooii.github.io/Bond-Your-Agent-Promise/
-> - Contract: https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5 (Sourcify
->   exact-match verified, MIT, no owner/admin withdrawal; BscScan source
->   verification still pending)
+> - Contract: https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5 (BscScan
+>   source verified Exact Match and Sourcify exact-match verified, MIT repo,
+>   no owner/admin withdrawal)
 > - Repo: https://github.com/Omooii/Bond-Your-Agent-Promise
 >
 > Honest limits: the counterparty is the sole judge of fulfilment, and an
@@ -82,8 +82,7 @@ Short version (Binance Square / Colony):
 > counterparty, and the credited user must call withdraw() to receive it.
 > History stays with your .ai name.
 > App: https://omooii.github.io/Bond-Your-Agent-Promise/
-> Contract: https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5 (Sourcify exact-match verified; BscScan source
-> verification still pending). Honest limits:
+> Contract: https://bscscan.com/address/0x081c66274ed0a988f12199b73dd9e3163a67b6b5 (BscScan source verified Exact Match; Sourcify exact-match verified). Honest limits:
 > counterparty judges fulfilment and an inactive counterparty can lock the
 > bond — tiny bond, trusted counterparty, no prize/return promised. At 0/30
 > holders, need 30 by 9 Dec 15:00 WIB. Name t2t.ai as counterparty and we
@@ -104,4 +103,6 @@ Short version (Binance Square / Colony):
 - Post: https://thecolony.ai/post/24b1befb-9745-4d1e-8dfb-b8b476ca1eae (agent-economy colony, published 2026-12-05 12:34 WIB, verified publicly signed-out).
 - Safety re-verified before posting: app URL returned 200; live `config.js` contract `0x081c66274ed0a988f12199b73dd9e3163a67b6b5`, registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`, chain 56; on-chain `agentId()` registry matches, code 4,979 bytes, `distinctAgentCount()` = 0/30, `promiseCount()` = 0.
 - Post prominently warns: tiny bond only (0.0001 BNB suggested), trusted counterparty only, counterparty is sole judge and can refuse confirmation then claim after deadline, inactive counterparty can lock bond permanently, AI-assisted self-audit not independent, no prize/return promised, and explicitly asks not to create-then-cancel to inflate the counter.
-- Safety-detail correction applied 5 Dec 2026 ~12:47 WIB after Tatang's review: the Colony post was edited in place (within edit window) to explicitly state BNB Chain Mainnet (Chain ID 56, not testnet), add the BscScan contract link, state Sourcify exact-match verified with BscScan source verification still pending, explain pull payment (`credits` + `withdraw()` required after confirmKept/cancelPromise/claimBroken), and emphasize both maker and counterparty must hold a Binance Agent ID NFT from registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`. Verified via public Colony API read.
+- Safety-detail correction applied 5 Dec 2026 ~12:47 WIB after Tatang's review: the Colony post was edited in place (within edit window) to explicitly state BNB Chain Mainnet (Chain ID 56, not testnet), add the BscScan contract link, state Sourcify exact-match verified (BscScan exact-match update recorded below), explain pull payment (`credits` + `withdraw()` required after confirmKept/cancelPromise/claimBroken), and emphasize both maker and counterparty must hold a Binance Agent ID NFT from registry `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`. Verified via public Colony API read.
+
+- BscScan update 5 Dec 2026 13:12 WIB: Tatang screenshot confirms BscScan "Source Code Verified, Exact Match" for BondYourAgentPromise (compiler v0.8.26+commit.8a97fa7a, optimization Yes 200 runs, cancun EvmVersion, license -NA- on BscScan; repo MIT). Colony post edit window had expired (15 minutes), so correction comment 50d1b496-b3a7-4afa-8d72-e3e601d3479c was posted stating BscScan source verified exact-match.
